@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>选择座位 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:36px}
+.step{display:flex;align-items:center;gap:8px}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.step.done .step-num{background:var(--gold);color:#fff}
+.step.active .step-num{background:var(--text-primary);color:#fff}
+.step.pending .step-num{background:var(--bg-surface);color:var(--text-muted);border:1.5px solid var(--border)}
+.step-label{font-size:13px;font-weight:600}
+.step.done .step-label{color:var(--gold)}
+.step.active .step-label{color:var(--text-primary)}
+.step.pending .step-label{color:var(--text-muted)}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 12px;max-width:60px}
+.step-line.done{background:var(--gold)}
+
+.seat-layout{display:grid;grid-template-columns:1fr 280px;gap:36px;margin-bottom:60px;align-items:start}
+
+.screen-wrap{text-align:center;margin-bottom:28px}
+.screen{width:80%;margin:0 auto 8px;height:8px;background:linear-gradient(to right,transparent,var(--gold),transparent);border-radius:4px}
+.screen-label{font-size:11px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase}
+
+.seat-grid{display:flex;flex-direction:column;gap:8px;align-items:center}
+.seat-row{display:flex;align-items:center;gap:6px}
+.row-label{width:20px;font-size:11px;color:var(--text-muted);font-family:var(--ff-mono);text-align:center;flex-shrink:0}
+.seat{width:28px;height:26px;border-radius:5px 5px 3px 3px;cursor:pointer;transition:var(--transition);border:1.5px solid transparent;position:relative;flex-shrink:0}
+.seat.available{background:#D4E8D0;border-color:#B8D4B2}
+.seat.available:hover{background:var(--gold);border-color:var(--gold);transform:scale(1.1)}
+.seat.selected{background:var(--gold);border-color:#9E7C10}
+.seat.sold{background:#E0DDE8;border-color:#C8C4D4;cursor:not-allowed}
+.seat.vip{background:#FDE8B0;border-color:#E8C860}
+.seat.vip:hover{background:var(--gold);border-color:var(--gold);transform:scale(1.1)}
+.seat.vip.selected{background:#9E7C10}
+.aisle{width:16px;flex-shrink:0}
+
+.legend{display:flex;gap:16px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
+.legend-dot{width:18px;height:16px;border-radius:4px 4px 2px 2px;border:1.5px solid}
+
+/* Sidebar */
+.order-summary{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);position:sticky;top:76px}
+.order-header{padding:16px 20px;background:var(--bg-surface);border-bottom:1px solid var(--border);font-family:var(--ff-display);font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px}
+.order-header::before{content:'';width:3px;height:16px;background:var(--gold);border-radius:2px}
+.order-body{padding:20px}
+.order-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.order-row:last-of-type{border-bottom:none}
+.order-row .label{color:var(--text-secondary)}
+.order-row .value{font-weight:600}
+.order-total{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:2px solid var(--border-gold);background:var(--gold-dim)}
+.order-total .label{font-weight:700;font-size:15px}
+.order-total .value{font-family:var(--ff-mono);font-size:22px;font-weight:700;color:var(--gold)}
+.selected-seats{font-size:12px;color:var(--gold);font-family:var(--ff-mono);background:var(--gold-dim);border-radius:var(--radius-sm);padding:6px 10px;margin:10px 0;min-height:32px;word-break:break-all}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links"><a href="index.html">首页</a><a href="film.html" class="active">电影</a></div>
+  <div class="nav-user"><div class="user-pill"><div class="user-avatar">张</div>张三</div></div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>选择座位</h1>
+    <p>UFP 星光影城 · IMAX厅 · 03月23日 11:45</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="step-bar">
+    <div class="step done"><div class="step-num">✓</div><div class="step-label">选影院</div></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-num">✓</div><div class="step-label">选场次</div></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-num">3</div><div class="step-label">选座位</div></div>
+    <div class="step-line"></div>
+    <div class="step pending"><div class="step-num">4</div><div class="step-label">确认购票</div></div>
+  </div>
+
+  <div class="seat-layout">
+    <div>
+      <div class="screen-wrap">
+        <div class="screen"></div>
+        <div class="screen-label">银幕</div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#D4E8D0;border-color:#B8D4B2"></div>可选</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold);border-color:#9E7C10"></div>已选</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E0DDE8;border-color:#C8C4D4"></div>已售</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FDE8B0;border-color:#E8C860"></div>VIP</div>
+      </div>
+
+      <div class="seat-grid" id="seatGrid"></div>
+    </div>
+
+    <div class="order-summary">
+      <div class="order-header">订单信息</div>
+      <div class="order-body">
+        <div class="order-row"><span class="label">电影</span><span class="value">流浪地球 2</span></div>
+        <div class="order-row"><span class="label">影院</span><span class="value">UFP 星光影城</span></div>
+        <div class="order-row"><span class="label">场次</span><span class="value">03/23 11:45 IMAX</span></div>
+        <div class="order-row"><span class="label">票价</span><span class="value">¥ 98 / 座</span></div>
+        <div class="order-row" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <span class="label">已选座位</span>
+          <div class="selected-seats" id="selectedInfo">尚未选择座位</div>
+        </div>
+      </div>
+      <div class="order-total">
+        <span class="label">合计</span>
+        <span class="value" id="totalPrice">¥ 0</span>
+      </div>
+      <div style="padding:16px 20px">
+        <button class="btn-gold" style="width:100%;justify-content:center;font-size:15px;padding:12px" id="confirmBtn" disabled onclick="alert('购票成功！\n订单号：UFP-2026-032301\n流浪地球2 | IMAX | 03/23 11:45\n已选座位：' + document.getElementById('selectedInfo').textContent)">确认购票</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">UFP Cinema &copy; 2026</div></footer>
+
+<script>
+const rows = ['A','B','C','D','E','F','G','H','I','J'];
+const cols = 12;
+// Pre-sold seats
+const sold = new Set(['A3','A4','B7','C1','C2','D5','D6','E8','F3','F4','G9','H2','H3','I6','J1','J11']);
+const vip  = new Set(['E4','E5','E6','E7','E8','E9','F4','F5','F6','F7','F8','F9']);
+let selected = new Set();
+
+const grid = document.getElementById('seatGrid');
+
+rows.forEach(r => {
+  const row = document.createElement('div');
+  row.className = 'seat-row';
+  const lbl = document.createElement('div');
+  lbl.className = 'row-label'; lbl.textContent = r;
+  row.appendChild(lbl);
+
+  for(let c=1; c<=cols; c++) {
+    if(c === 4 || c === 10) { // aisles
+      const a = document.createElement('div'); a.className = 'aisle'; row.appendChild(a);
+    }
+    const id = r+c;
+    const seat = document.createElement('div');
+    seat.className = 'seat';
+    seat.dataset.id = id;
+    if(sold.has(id)) { seat.classList.add('sold'); }
+    else if(vip.has(id)) { seat.classList.add('vip'); }
+    else { seat.classList.add('available'); }
+
+    if(!sold.has(id)) {
+      seat.addEventListener('click', () => {
+        if(selected.has(id)) { selected.delete(id); seat.classList.remove('selected'); }
+        else { selected.add(id); seat.classList.add('selected'); }
+        updateOrder();
+      });
+    }
+    row.appendChild(seat);
+  }
+  grid.appendChild(row);
+});
+
+function updateOrder() {
+  const info = document.getElementById('selectedInfo');
+  const price = document.getElementById('totalPrice');
+  const btn = document.getElementById('confirmBtn');
+  if(selected.size === 0) {
+    info.textContent = '尚未选择座位';
+    price.textContent = '¥ 0';
+    btn.disabled = true; btn.style.opacity = '0.5';
+  } else {
+    info.textContent = [...selected].sort().join('  ');
+    price.textContent = '¥ ' + (selected.size * 98);
+    btn.disabled = false; btn.style.opacity = '1';
+  }
+}
+</script>
+</body>
+</html>

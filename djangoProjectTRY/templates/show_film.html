@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Film Detail</title>
+    <link rel="stylesheet" href="/static/css/index.css"/>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #eff0f4;
+            margin: 0;
+            padding: 0;
+        }
+        .nav {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .nav .typeArea {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav .loc {
+            display: flex;
+            align-items: center;
+        }
+        .nav .location {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .nav .triangle {
+            width: 0;
+            height: 0;
+            margin-left: 5px;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid #333;
+        }
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .nav ul li {
+            margin-left: 20px;
+        }
+        .nav ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .nav ul li a:hover,
+        .nav ul li.selected a {
+            background-color: #ef4236;
+            color: white;
+        }
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 800px;
+        }
+        .content h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        .detail-item p {
+            margin: 0;
+        }
+        .synopsis {
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #5d5c5c;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="typeArea">
+            <div class="loc">
+                <div class="location">Admin</div>
+                <div class="triangle"></div>
+            </div>
+            <ul>
+                <li class="selected"><a href="/ad_film/">Films</a></li>
+                <li><a href="/ad_cinemas/">Cinemas</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- 导航栏结束 -->
+
+    <div class="content-wrapper">
+        <div class="content">
+            <h2>Film Details</h2>
+            <div class="detail-item">
+                <p>Type:</p>
+                <p>{{ type.type }}</p>
+            </div>
+            <div class="detail-item">
+                <p>Region:</p>
+                <p>{{ region.region }}</p>
+            </div>
+            <div class="detail-item">
+                <p>Language:</p>
+                <p>{{ language.language }}</p>
+            </div>
+            <div class="detail-item">
+                <p>Status:</p>
+                <p>{{ status.status }}</p>
+            </div>
+            <div class="detail-item">
+                <p>Release Time:</p>
+                <p>{{ film.release_time }}</p>
+            </div>
+            <div class="detail-item">
+                <p>Title:</p>
+                <p>{{ film.title }}</p>
+            </div>
+            <div class="synopsis">
+                <h2>Synopsis</h2>
+                <p>{{ film.synopsis }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

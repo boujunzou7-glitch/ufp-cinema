@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电影列表 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.filter-bar { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow-sm); }
+.filter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.filter-row:last-child { margin-bottom: 0; }
+.filter-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; min-width: 40px; }
+.filter-pill { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--border); color: var(--text-secondary); background: transparent; cursor: pointer; transition: var(--transition); }
+.filter-pill:hover, .filter-pill.active { background: var(--gold-dim); border-color: var(--border-gold); color: var(--gold); }
+
+.film-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-bottom: 36px; }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 60px; }
+.page-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; transition: var(--transition); background: var(--bg-card); }
+.page-btn:hover { border-color: var(--gold); color: var(--gold); }
+.page-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+.page-btn.arrow { font-size: 16px; }
+
+.result-count { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; }
+.result-count span { color: var(--gold); font-weight: 700; font-family: var(--ff-mono); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links">
+    <a href="index.html">首页</a>
+    <a href="film.html" class="active">电影</a>
+    <a href="recommendations.html">推荐</a>
+  </div>
+  <div class="nav-search">
+    <select><option>全部</option><option>动作</option><option>爱情</option><option>科幻</option></select>
+    <input type="text" placeholder="搜索电影…">
+    <button>🔍</button>
+  </div>
+  <div class="nav-user">
+    <div class="user-pill"><div class="user-avatar">张</div>张三</div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>全部电影</h1>
+    <p>探索院线与经典，找到你的下一部心头好</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Filter -->
+  <div class="filter-bar">
+    <div class="filter-row">
+      <span class="filter-label">类型</span>
+      <button class="filter-pill active">全部</button>
+      <button class="filter-pill">动作</button>
+      <button class="filter-pill">爱情</button>
+      <button class="filter-pill">科幻</button>
+      <button class="filter-pill">喜剧</button>
+      <button class="filter-pill">剧情</button>
+      <button class="filter-pill">动画</button>
+      <button class="filter-pill">悬疑</button>
+      <button class="filter-pill">恐怖</button>
+      <button class="filter-pill">历史</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">地区</span>
+      <button class="filter-pill active">全部</button>
+      <button class="filter-pill">大陆</button>
+      <button class="filter-pill">香港</button>
+      <button class="filter-pill">台湾</button>
+      <button class="filter-pill">好莱坞</button>
+      <button class="filter-pill">日本</button>
+      <button class="filter-pill">韩国</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">年份</span>
+      <button class="filter-pill active">全部</button>
+      <button class="filter-pill">2026</button>
+      <button class="filter-pill">2025</button>
+      <button class="filter-pill">2024</button>
+      <button class="filter-pill">2023</button>
+      <button class="filter-pill">2022</button>
+      <button class="filter-pill">更早</button>
+    </div>
+  </div>
+
+  <div class="result-count">共找到 <span>128</span> 部电影</div>
+
+  <!-- Film Grid -->
+  <div class="film-grid">
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#2C3E50,#4A6FA5);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🎬</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">流浪地球 2</div><div class="card-score"><span class="stars">★★★★★</span><span class="score-num">9.2</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#6B2D8B,#C0392B);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🎭</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">满江红</div><div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.6</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#1A7A4A,#2980B9);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🌊</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">深海</div><div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.3</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#E67E22,#B8941F);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">⚔️</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">无名</div><div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">7.9</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#16A085,#1C1A2E);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🚀</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">阿凡达：水之道</div><div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.0</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#8E44AD,#2980B9);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🕷️</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">蜘蛛侠：纵横宇宙</div><div class="card-score"><span class="stars">★★★★★</span><span class="score-num">9.0</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#C0392B,#E74C3C);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">💥</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">变形金刚崛起</div><div class="card-score"><span class="stars">★★★☆☆</span><span class="score-num">7.2</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#2C3E50,#27AE60);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🐉</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">封神第一部</div><div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.4</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#F39C12,#8E44AD);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🎪</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">熊出没·伴我熊芯</div><div class="card-score"><span class="stars">★★★☆☆</span><span class="score-num">7.6</span></div></div></a>
+    <a href="film_detail.html" class="film-card"><div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#1ABC9C,#2C3E50);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.25)">🎵</div><div class="poster-overlay"><span class="overlay-btn">查看详情</span></div></div><div class="card-body"><div class="card-title">交换人生</div><div class="card-score"><span class="stars">★★★☆☆</span><span class="score-num">7.4</span></div></div></a>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button class="page-btn arrow">‹</button>
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">4</button>
+    <span style="color:var(--text-muted);font-size:13px">…</span>
+    <button class="page-btn">13</button>
+    <button class="page-btn arrow">›</button>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">UFP Cinema &copy; 2026</div></footer>
+
+<script>
+document.querySelectorAll('.filter-row').forEach(row => {
+  row.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      row.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>

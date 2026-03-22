@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>每日推荐 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+.rec-hero{background:linear-gradient(180deg,#F0EBD8 0%,var(--bg-primary) 100%);border-bottom:1px solid var(--border);padding:48px 0 36px;margin-bottom:48px}
+.rec-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.rec-eyebrow::before{content:'';width:20px;height:2px;background:var(--gold)}
+.rec-hero-title{font-family:var(--ff-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:12px}
+.rec-hero-sub{font-size:14px;color:var(--text-secondary);max-width:460px;line-height:1.6}
+.pref-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+.rec-layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;margin-bottom:72px}
+.rec-section-title{font-family:var(--ff-display);font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.rec-section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border-gold),transparent)}
+
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+.rec-card{border-radius:var(--radius-md);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);box-shadow:var(--shadow-card);transition:var(--transition-md);cursor:pointer}
+.rec-card:hover{border-color:var(--border-gold);transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.rec-card .poster{position:relative;aspect-ratio:2/3;overflow:hidden}
+.rec-card .poster img{width:100%;height:100%;object-fit:cover;transition:0.4s ease}
+.rec-card:hover .poster img{transform:scale(1.05)}
+.rec-card .poster-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,26,46,0.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;opacity:0;transition:var(--transition-md)}
+.rec-card:hover .poster-overlay{opacity:1}
+.rec-card .card-body{padding:10px 12px 14px}
+.rec-card .card-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.rec-reason{font-size:11px;color:var(--gold);font-style:italic}
+
+.history-title{font-family:var(--ff-display);font-size:18px;font-weight:700;margin:36px 0 20px;display:flex;align-items:center;gap:12px}
+.history-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border-gold),transparent)}
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--border-gold),transparent)}
+.timeline-item{position:relative;padding-bottom:4px}
+.timeline-item::before{content:'';position:absolute;left:-21px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:2px solid var(--bg-primary)}
+.timeline-item a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid transparent;transition:var(--transition);color:var(--text-secondary);font-size:14px}
+.timeline-item a:hover{background:var(--bg-card);border-color:var(--border);color:var(--text-primary);box-shadow:var(--shadow-sm)}
+.timeline-num{font-family:var(--ff-mono);font-size:10px;color:var(--text-muted);min-width:20px}
+
+.sidebar-charts{position:sticky;top:76px;display:flex;flex-direction:column;gap:20px}
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.chart-card-header{padding:16px 20px;background:var(--bg-surface);border-bottom:1px solid var(--border);font-family:var(--ff-display);font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+.chart-card-header::before{content:'';width:3px;height:16px;background:var(--gold);border-radius:2px}
+.chart-card-body{padding:20px}
+.chart-donut-wrapper{position:relative;height:200px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links"><a href="index.html">首页</a><a href="film.html">电影</a><a href="recommendations.html" class="active">推荐</a></div>
+  <div class="nav-user"><div class="user-pill"><div class="user-avatar">张</div>张三</div></div>
+</nav>
+
+<div class="rec-hero">
+  <div class="container">
+    <div class="rec-eyebrow">AI Powered</div>
+    <h1 class="rec-hero-title">专属于你的<br>每日推荐</h1>
+    <p class="rec-hero-sub">基于 SVD 协同过滤 + KNN 相似度 + 内容特征融合，为你智能匹配最适合的影片。</p>
+    <div class="pref-tags">
+      <span class="tag">✦ 为 张三 定制</span>
+      <span class="tag">SVD 协同过滤</span>
+      <span class="tag">内容相似度</span>
+      <span class="tag">混合推荐</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="rec-layout">
+    <div>
+      <div class="rec-section-title">为你推荐</div>
+      <div class="rec-grid">
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#2C3E50,#4A6FA5);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">🚀</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">星际穿越</div><div class="rec-reason">✦ 根据你的科幻偏好推荐</div></div>
+        </a>
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#16A085,#1C1A2E);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">🎭</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">肖申克的救赎</div><div class="rec-reason">✦ 相似用户高度好评</div></div>
+        </a>
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#8E44AD,#C0392B);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">🌌</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">2001太空漫游</div><div class="rec-reason">✦ 内容特征高度相似</div></div>
+        </a>
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#E67E22,#2C3E50);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">⚡</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">奥本海默</div><div class="rec-reason">✦ 匹配你的观影口味</div></div>
+        </a>
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#1ABC9C,#2980B9);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">🤖</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">机械姬</div><div class="rec-reason">✦ 科幻迷必看经典</div></div>
+        </a>
+        <a href="film_detail.html" class="rec-card">
+          <div class="poster"><div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#F39C12,#6B2D8B);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.2)">🔮</div><div class="poster-overlay"><span style="display:block;text-align:center;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:var(--radius-sm)">查看详情</span></div></div>
+          <div class="card-body"><div class="card-title">降临</div><div class="rec-reason">✦ 协同过滤强力推荐</div></div>
+        </a>
+      </div>
+
+      <div class="history-title">历史观影记录</div>
+      <div class="timeline">
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">01</span>流浪地球 2</a></div>
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">02</span>满江红</a></div>
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">03</span>深海</a></div>
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">04</span>蜘蛛侠：纵横宇宙</a></div>
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">05</span>阿凡达：水之道</a></div>
+        <div class="timeline-item"><a href="film_detail.html"><span class="timeline-num">06</span>封神第一部</a></div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="sidebar-charts">
+      <div class="chart-card">
+        <div class="chart-card-header">类型偏好分析</div>
+        <div class="chart-card-body">
+          <div class="chart-donut-wrapper"><canvas id="typeChart"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">地区偏好分析</div>
+        <div class="chart-card-body">
+          <div class="chart-donut-wrapper"><canvas id="regionChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">UFP Cinema &copy; 2026</div></footer>
+
+<script>
+const palette=['#B8941F','#C8392B','#2980B9','#27AE60','#E67E22','#8E44AD','#16A085'];
+function drawPie(id,labels,data){
+  new Chart(document.getElementById(id),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:palette.slice(0,data.length),borderColor:'#FFFFFF',borderWidth:3,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:'#6B6580',font:{family:'DM Sans',size:11},boxWidth:12,padding:10}},tooltip:{backgroundColor:'#fff',borderColor:'rgba(0,0,0,0.08)',borderWidth:1,titleColor:'#1C1A2E',bodyColor:'#6B6580'}}}});
+}
+drawPie('typeChart',['科幻','动作','剧情','喜剧','动画'],[38,28,18,10,6]);
+drawPie('regionChart',['好莱坞','大陆','日本','香港','其他'],[42,32,14,8,4]);
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block title %}全部影片 — UFP Cinema{% endblock %}
+
+{% block css %}
+<style>
+
+.page-hero {
+  background: linear-gradient(180deg, #F0EBD8 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0 32px;
+  margin-bottom: 40px;
+}
+
+.page-hero h1 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.page-hero p { color: var(--text-secondary); font-size: var(--fs-sm); }
+
+/*--- FILTER BAR ---*/
+.filter-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 10px;
+}
+
+.filter-row + .filter-row { border-top: 1px solid var(--border); }
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 48px;
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: var(--transition);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.filter-pill:hover {
+  color: var(--gold);
+  border-color: var(--border-gold);
+  background: var(--gold-dim);
+}
+
+.filter-pill.active {
+  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/*--- FILMS GRID ---*/
+.films-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.film-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardReveal 0.45s ease forwards;
+}
+
+.film-item:nth-child(1)  { animation-delay: 0.02s; }
+.film-item:nth-child(2)  { animation-delay: 0.04s; }
+.film-item:nth-child(3)  { animation-delay: 0.06s; }
+.film-item:nth-child(4)  { animation-delay: 0.08s; }
+.film-item:nth-child(5)  { animation-delay: 0.10s; }
+.film-item:nth-child(6)  { animation-delay: 0.12s; }
+.film-item:nth-child(7)  { animation-delay: 0.14s; }
+.film-item:nth-child(8)  { animation-delay: 0.16s; }
+.film-item:nth-child(9)  { animation-delay: 0.18s; }
+.film-item:nth-child(10) { animation-delay: 0.20s; }
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.film-item:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.film-item .poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.film-item .poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-lg);
+}
+
+.film-item:hover .poster img { transform: scale(1.05); }
+
+.film-item .poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28,26,46,0.88) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: var(--transition-md);
+}
+
+.film-item:hover .poster-overlay { opacity: 1; }
+
+.film-item .buy-btn {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.film-item .buy-btn:hover { background: #9E7C10; }
+
+.film-item .card-body {
+  padding: 10px 12px 14px;
+  background: var(--bg-card);
+}
+
+.film-item .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.film-item .card-duration {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <h1>全部影片</h1>
+    <p>探索院线、经典与更多——按类型、地区或年份筛选</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="filter-bar">
+    <div class="filter-row">
+      <span class="filter-label">类型</span>
+      <div class="filter-pills">
+        <a href="/film/" class="filter-pill active">全部</a>
+        {% for i in film_type %}
+        <a href="/film_search/?content=type,{{ i.type }}" class="filter-pill">{{ i.type }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">地区</span>
+      <div class="filter-pills">
+        <a href="/film/" class="filter-pill active">全部</a>
+        {% for i in film_region %}
+        <a href="/film_search/?content=region,{{ i.region }}" class="filter-pill">{{ i.region }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">年份</span>
+      <div class="filter-pills">
+        <a href="/film/" class="filter-pill active">全部</a>
+        {% for i in fiml_year %}
+        <a href="/film_search/?content=year,{{ i }}" class="filter-pill">{{ i }}</a>
+        {% endfor %}
+        <a href="/film_search/?content=year,earlier" class="filter-pill">更早</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="films-grid">
+    {% for i in page_obj %}
+    <div class="film-item">
+      <div class="poster">
+        <a href="/film/film_detail/?id={{ i.film_id }}">
+          <img src="/static/flim/{{ i.image }}" alt="{{ i.title }}" loading="lazy">
+        </a>
+        <div class="poster-overlay">
+          <a href="/film/film_detail/?id={{ i.film_id }}" class="buy-btn">查看详情</a>
+        </div>
+      </div>
+      <div class="card-body">
+        <a href="/film/film_detail/?id={{ i.film_id }}" class="card-title">{{ i.title }}</a>
+        <div class="card-duration">{{ i.length }} 分钟</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}" class="page-nav">&lsaquo; 上一页</a>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+      {% if num == page_obj.number %}
+      <a href="?page={{ num }}" class="page-btn active">{{ num }}</a>
+      {% else %}
+      <a href="?page={{ num }}" class="page-btn">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="page-nav">下一页 &rsaquo;</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

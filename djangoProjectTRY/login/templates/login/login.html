@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+{% block title %}登录 — UFP Cinema{% endblock %}
+
+{% block css %}
+<style>
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+  background: linear-gradient(135deg, #FDF9F0 0%, #F0EBD8 100%);
+}
+
+.auth-container { width: 100%; max-width: 420px; }
+
+.auth-brand { text-align: center; margin-bottom: 32px; }
+
+.auth-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.auth-brand-name {
+  font-family: var(--ff-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.auth-brand-name span { color: var(--gold); }
+
+.auth-brand h1 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-3xl);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.auth-brand p { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+.auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-hover);
+}
+
+.auth-card-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.auth-field { margin-bottom: 20px; }
+
+.auth-field label,
+.auth-label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.auth-field input[type="text"],
+.auth-field input[type="password"] {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  padding: 11px 16px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.auth-field input:focus {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+.auth-field input::placeholder { color: var(--text-muted); }
+
+.auth-captcha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auth-captcha img {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  height: 40px;
+}
+
+.auth-captcha input {
+  flex: 1;
+  min-width: 120px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  padding: 9px 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.auth-captcha input:focus {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+.errorlist { list-style:none; padding:0; margin:0 0 8px 0; }
+.errorlist li {
+  font-size: var(--fs-xs);
+  color: var(--red);
+  padding: 6px 10px;
+  background: var(--red-dim);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--red);
+}
+
+.auth-alert {
+  background: var(--gold-dim);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  color: var(--gold);
+  padding: 12px 16px;
+  font-size: var(--fs-sm);
+  margin-bottom: 20px;
+}
+
+.auth-actions { display: flex; gap: 12px; margin-top: 28px; }
+
+.auth-submit {
+  flex: 1;
+  padding: 12px;
+  background: var(--gold);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-md);
+  border: none;
+}
+.auth-submit:hover {
+  background: #9E7C10;
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+
+.auth-reset {
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.auth-reset:hover { border-color: var(--border-gold); color: var(--gold); }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.auth-footer a { color: var(--gold); font-weight: 600; }
+.auth-footer a:hover { text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">
+        <img src="/static/images/favicon.svg" style="width:28px;height:28px;" alt="">
+        <span class="auth-brand-name">UFP<span>Cinema</span></span>
+      </div>
+      <h1>欢迎回来</h1>
+      <p>登录以获取个性化推荐与购票服务</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-card-title">账号登录</div>
+      <form action="/login/" method="post">
+        {% if message %}<div class="auth-alert">{{ message }}</div>{% endif %}
+        {% csrf_token %}
+        <div class="auth-field">
+          {{ login_form.username.label_tag }}
+          {{ login_form.username }}
+        </div>
+        <div class="auth-field">
+          {{ login_form.password.label_tag }}
+          {{ login_form.password }}
+        </div>
+        <div class="auth-field">
+          {{ login_form.captcha.errors }}
+          <span class="auth-label">验证码</span>
+          <div class="auth-captcha">{{ login_form.captcha }}</div>
+        </div>
+        <div class="auth-actions">
+          <button type="reset" class="auth-reset">重置</button>
+          <button type="submit" class="auth-submit">登录</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      还没有账号？<a href="/register/">立即注册</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

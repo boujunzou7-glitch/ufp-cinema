@@ -1,0 +1,446 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block title %}每日推荐 — UFP Cinema{% endblock %}
+
+{% block css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+
+.rec-hero {
+  background: linear-gradient(180deg, #F0EBD8 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0 36px;
+  margin-bottom: 48px;
+}
+
+.rec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.rec-eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.rec-hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.rec-hero-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  max-width: 460px;
+  line-height: 1.6;
+}
+
+.pref-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/*--- LAYOUT ---*/
+.rec-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 72px;
+}
+
+.rec-section-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rec-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border-gold), transparent);
+}
+
+/*--- RECOMMENDATION GRID ---*/
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.rec-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardReveal 0.5s ease forwards;
+}
+
+.rec-card:nth-child(1) { animation-delay: 0.05s; }
+.rec-card:nth-child(2) { animation-delay: 0.10s; }
+.rec-card:nth-child(3) { animation-delay: 0.15s; }
+.rec-card:nth-child(4) { animation-delay: 0.20s; }
+.rec-card:nth-child(5) { animation-delay: 0.25s; }
+.rec-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rec-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.rec-card .poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.rec-card .poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-lg);
+}
+
+.rec-card:hover .poster img { transform: scale(1.05); }
+
+.rec-card .poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28,26,46,0.88) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: var(--transition-md);
+}
+
+.rec-card:hover .poster-overlay { opacity: 1; }
+
+.overlay-cta {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.overlay-cta:hover { background: #9E7C10; }
+
+.rec-card .card-body {
+  padding: 10px 12px 14px;
+  background: var(--bg-card);
+}
+
+.rec-card .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.rec-reason {
+  font-size: 11px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+/*--- HISTORY TIMELINE ---*/
+.history-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 36px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.history-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border-gold), transparent);
+}
+
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--border-gold), transparent);
+}
+
+.timeline-item { position: relative; padding-bottom: 4px; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg-primary);
+}
+
+.timeline-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.timeline-item a:hover {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 20px;
+}
+
+/*--- CHART CARDS ---*/
+.sidebar-charts {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-card-header {
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--ff-display);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-card-header::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.chart-card-body { padding: 20px; }
+
+.chart-donut-wrapper { position: relative; height: 200px; }
+
+.matplotlib-fallback {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="rec-hero">
+  <div class="container">
+    <div class="rec-eyebrow">AI Powered</div>
+    <h1 class="rec-hero-title">专属于你的<br>每日推荐</h1>
+    <p class="rec-hero-sub">
+      基于 SVD 协同过滤 + KNN 相似度 + 内容特征融合，
+      为你智能匹配最适合的影片。
+    </p>
+    {% if request.session.is_login %}
+    <div class="pref-tags">
+      <span class="tag">✦ 为 {{ request.session.user_name }} 定制</span>
+      <span class="tag">SVD 协同过滤</span>
+      <span class="tag">内容相似度</span>
+      <span class="tag">混合推荐</span>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="container">
+  <div class="rec-layout">
+
+    <!-- LEFT -->
+    <div>
+      <div class="rec-section-title">为你推荐</div>
+      <div class="rec-grid">
+        {% for i in Top_5 %}
+        <a href="/film/film_detail/?id={{ i.film_id }}" class="rec-card">
+          <div class="poster">
+            <img src="{% static 'flim/' %}{{ i.image }}" alt="{{ i.title }}" loading="lazy">
+            <div class="poster-overlay">
+              <span class="overlay-cta">查看详情</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">{{ i.title|slice:":18" }}</div>
+            <div class="rec-reason">✦ 根据你的偏好推荐</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+
+      {% if film %}
+      <div class="history-title">历史观影记录</div>
+      <div class="timeline">
+        {% with c=0 %}
+        {% for i in film %}
+          {% plus c as c %}
+          <div class="timeline-item">
+            <a href="/film/film_detail/?id={{ i.film_id }}">
+              <span class="timeline-num">{{ c }}</span>
+              {{ i.title }}
+            </a>
+          </div>
+        {% endfor %}
+        {% endwith %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT: Charts -->
+    <div class="sidebar-charts">
+      <div class="chart-card">
+        <div class="chart-card-header">类型偏好分析</div>
+        <div class="chart-card-body">
+          <div class="chart-donut-wrapper" id="typeChartWrapper">
+            <canvas id="typeChart"></canvas>
+          </div>
+          <div id="typeChartFallback" style="display:none;">
+            <img src="data:image/png;base64,{{ pieT }}" alt="类型偏好" class="matplotlib-fallback">
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-header">地区偏好分析</div>
+        <div class="chart-card-body">
+          <div class="chart-donut-wrapper" id="regionChartWrapper">
+            <canvas id="regionChart"></canvas>
+          </div>
+          <div id="regionChartFallback" style="display:none;">
+            <img src="data:image/png;base64,{{ pieR }}" alt="地区偏好" class="matplotlib-fallback">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  const palette = ['#B8941F','#C8392B','#2980B9','#27AE60','#E67E22',
+    '#8E44AD','#16A085','#D35400','#2C3E50','#7F8C8D',
+    '#C0392B','#1ABC9C','#F39C12','#2ECC71','#3498DB'];
+
+  function tryDrawPie(canvasId, wrapperId, fallbackId, labels, data) {
+    try {
+      if (!data || data.length === 0) throw new Error('no data');
+      new Chart(document.getElementById(canvasId), {
+        type: 'doughnut',
+        data: {
+          labels,
+          datasets: [{
+            data,
+            backgroundColor: palette.slice(0, data.length),
+            borderColor: '#FFFFFF',
+            borderWidth: 3,
+            hoverOffset: 8,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#6B6580', font: { family: 'DM Sans', size: 11 }, boxWidth: 12, padding: 12 }
+            },
+            tooltip: {
+              backgroundColor: '#fff',
+              borderColor: 'rgba(0,0,0,0.08)',
+              borderWidth: 1,
+              titleColor: '#1C1A2E',
+              bodyColor: '#6B6580',
+            }
+          }
+        }
+      });
+    } catch(e) {
+      document.getElementById(wrapperId).style.display = 'none';
+      document.getElementById(fallbackId).style.display = 'block';
+    }
+  }
+
+  // Fall back to matplotlib images (backend sends base64, not raw data)
+  document.getElementById('typeChartWrapper').style.display = 'none';
+  document.getElementById('typeChartFallback').style.display = 'block';
+  document.getElementById('regionChartWrapper').style.display = 'none';
+  document.getElementById('regionChartFallback').style.display = 'block';
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,782 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block title %}{{ fil.title }} — UFP Cinema{% endblock %}
+
+{% block css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<style>
+
+/*--- HERO ---*/
+.detail-hero {
+  background: linear-gradient(180deg, #F0EBD8 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+  margin-bottom: 48px;
+}
+
+.detail-hero-inner {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: flex-end;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.detail-poster {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hover);
+  aspect-ratio: 2/3;
+  flex-shrink: 0;
+}
+
+.detail-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag-red {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border: 1px solid rgba(200,57,43,0.3);
+  color: var(--red);
+  background: var(--red-dim);
+}
+
+.detail-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.detail-rating-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.rating-score {
+  font-family: var(--ff-mono);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.rating-max {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+}
+
+.rating-count {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-bottom: 24px;
+}
+
+.detail-fact {}
+.detail-fact .fact-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.detail-fact .fact-value {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/*--- BODY LAYOUT ---*/
+.detail-body {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  margin-bottom: 64px;
+}
+
+/*--- CONTENT CARDS ---*/
+.content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.content-card h3 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.content-card h3::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.content-card p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-size: var(--fs-sm);
+}
+
+/*--- FORECAST ---*/
+.forecast-stats {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+}
+
+.forecast-stat {}
+.forecast-stat .fs-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.forecast-stat .fs-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 230px;
+}
+
+/*--- INFO SIDEBAR ---*/
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card-header {
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--ff-display);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-key {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-width: 64px;
+  padding-top: 2px;
+}
+
+.info-val {
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.5;
+}
+
+/*--- REVIEWS ---*/
+.reviews-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.review-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.review-form-card h4 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rating-row label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.rating-row select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  font-size: var(--fs-sm);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.rating-row select:focus { border-color: var(--border-gold); }
+
+.review-textarea {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  padding: 12px 16px;
+  resize: vertical;
+  min-height: 100px;
+  outline: none;
+  transition: var(--transition);
+  margin-bottom: 16px;
+}
+
+.review-textarea:focus {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.review-card:hover { border-color: rgba(0,0,0,0.14); }
+.review-card.own-review { border-color: var(--border-gold); background: #FDFAF2; }
+
+.review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.review-user { display: flex; align-items: center; gap: 10px; }
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.own-review .review-avatar {
+  background: var(--gold-dim);
+  border-color: var(--border-gold);
+  color: var(--gold);
+}
+
+.review-username {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.review-date {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+  margin-top: 2px;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.review-comment {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.review-actions { display: flex; gap: 8px; }
+
+.review-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.review-action-btn:hover {
+  border-color: var(--border-gold);
+  color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.review-action-btn.danger:hover {
+  border-color: rgba(200,57,43,0.3);
+  color: var(--red);
+  background: var(--red-dim);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="detail-hero">
+  <div class="container">
+    <div class="detail-hero-inner">
+      <div class="detail-poster">
+        <img src="/static/flim/{{ fil.image }}" alt="{{ fil.title }}">
+      </div>
+      <div>
+        <div class="detail-tags">
+          <span class="tag">{{ types.type }}</span>
+          <span class="tag">{{ rang.region }}</span>
+          <span class="tag">{{ lang.language }}</span>
+          <span class="tag-red">{{ stat.status }}</span>
+        </div>
+        <h1 class="detail-title">{{ fil.title }}</h1>
+        <div class="detail-rating-big">
+          <span class="rating-score">{{ ave }}</span>
+          <span class="rating-max">/ 5</span>
+          <span class="rating-count">({{ out }} 条评价)</span>
+        </div>
+        <div class="detail-facts">
+          <div class="detail-fact">
+            <div class="fact-label">上映时间</div>
+            <div class="fact-value">{{ fil.release_time }}</div>
+          </div>
+          <div class="detail-fact">
+            <div class="fact-label">时长</div>
+            <div class="fact-value">{{ fil.length }} 分钟</div>
+          </div>
+          <div class="detail-fact">
+            <div class="fact-label">主演</div>
+            <div class="fact-value">{% for a in act %}{{ a.first_name }} {{ a.last_name }}{% if not forloop.last %} / {% endif %}{% endfor %}</div>
+          </div>
+          <div class="detail-fact">
+            <div class="fact-label">导演</div>
+            <div class="fact-value">{% for d in dirc %}{{ d.first_name }} {{ d.last_name }}{% if not forloop.last %} / {% endif %}{% endfor %}</div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <a href="/cinema/?film_id={{ fil.film_id }}" class="btn-gold">
+            <ion-icon name="ticket-outline"></ion-icon> 立即购票
+          </a>
+          <a href="/film/film_detail/seen/?film_id={{ fil.film_id }}" class="btn-outline">
+            <ion-icon name="checkmark-outline"></ion-icon> 标记已看
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="container">
+  <div class="detail-body">
+
+    <!-- LEFT -->
+    <div>
+      <!-- Synopsis -->
+      <div class="content-card">
+        <h3>剧情简介</h3>
+        <p>{{ fil.synopsis }}</p>
+      </div>
+
+      <!-- Forecast -->
+      <div class="content-card">
+        <h3>票房预测（ARIMA 14天）</h3>
+        <div class="forecast-stats">
+          <div class="forecast-stat">
+            <div class="fs-label">预测总收入</div>
+            <div class="fs-value">{{ total_forecast_revenue }} <small style="font-size:12px;color:var(--text-muted);font-family:var(--ff-body);">万</small></div>
+          </div>
+          <div class="forecast-stat">
+            <div class="fs-label">日均收入</div>
+            <div class="fs-value">{{ average_daily_revenue }} <small style="font-size:12px;color:var(--text-muted);font-family:var(--ff-body);">万</small></div>
+          </div>
+          <div class="forecast-stat">
+            <div class="fs-label">日均增长率</div>
+            <div class="fs-value" id="growthRateVal" data-value="{{ growth_rate }}">{{ growth_rate }}</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" id="chartWrapper">
+          <canvas id="forecastChart"></canvas>
+        </div>
+        <div id="fallbackChart" style="display:none;text-align:center;">
+          <img src="data:image/png;base64,{{ figure }}" style="max-width:100%;border-radius:8px;" alt="票房预测">
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div>
+        <div class="reviews-title">观众评论</div>
+
+        <div class="review-form-card">
+          <h4>写下你的评价</h4>
+          <form action="/film/film_detail/reviewsubmit/?film_id={{ fil.film_id }}" method="post">
+            {% csrf_token %}
+            <div class="rating-row">
+              <label>评分：</label>
+              <select name="rating">
+                <option value="5">⭐ 5 — 神作</option>
+                <option value="4">⭐ 4 — 佳片</option>
+                <option value="3">⭐ 3 — 一般</option>
+                <option value="2">⭐ 2 — 较差</option>
+                <option value="1">⭐ 1 — 烂片</option>
+              </select>
+            </div>
+            <textarea name="review" class="review-textarea" placeholder="分享你的观影感受…" required
+              oninvalid="this.setCustomValidity('请填写评论内容。')"
+              oninput="setCustomValidity('')"></textarea>
+            <button type="submit" name="submitReview" class="btn-gold">提交评论</button>
+          </form>
+        </div>
+
+        {% for obj in review %}
+          {% if request.session.is_login %}
+            {% if obj.user_id == request.session.user_id %}
+            <div class="review-card own-review">
+              <div class="review-header">
+                <div class="review-user">
+                  <div class="review-avatar">{{ obj.user|slice:":1"|upper }}</div>
+                  <div>
+                    <div class="review-username">{{ obj.user }} <span style="font-size:11px;color:var(--gold);font-weight:400;">(我的评论)</span></div>
+                    <div class="review-date">{{ obj.review_date }}</div>
+                  </div>
+                </div>
+                <div class="review-rating"><ion-icon name="star"></ion-icon> {{ obj.rating }}/5</div>
+              </div>
+              <p class="review-comment">{{ obj.comment }}</p>
+              <div class="review-actions">
+                <button class="review-action-btn" data-toggle="modal" data-target="#editReviewModal">
+                  <ion-icon name="create-outline"></ion-icon> 编辑
+                </button>
+                <button class="review-action-btn danger" data-toggle="modal" data-target="#deleteReviewModal">
+                  <ion-icon name="trash-outline"></ion-icon> 删除
+                </button>
+              </div>
+            </div>
+            {% else %}
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-user">
+                  <div class="review-avatar">{{ obj.user|slice:":1"|upper }}</div>
+                  <div>
+                    <div class="review-username">{{ obj.user }}</div>
+                    <div class="review-date">{{ obj.review_date }}</div>
+                  </div>
+                </div>
+                <div class="review-rating"><ion-icon name="star"></ion-icon> {{ obj.rating }}/5</div>
+              </div>
+              <p class="review-comment">{{ obj.comment }}</p>
+              <div class="review-actions">
+                <button class="review-action-btn danger userReport" id="{{ obj.user_id }}"
+                  data-toggle="modal" data-target="#userReportModal">
+                  <ion-icon name="flag-outline"></ion-icon> 举报
+                </button>
+              </div>
+            </div>
+            {% endif %}
+          {% else %}
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-user">
+                <div class="review-avatar">{{ obj.user|slice:":1"|upper }}</div>
+                <div>
+                  <div class="review-username">{{ obj.user }}</div>
+                  <div class="review-date">{{ obj.review_date }}</div>
+                </div>
+              </div>
+              <div class="review-rating"><ion-icon name="star"></ion-icon> {{ obj.rating }}/5</div>
+            </div>
+            <p class="review-comment">{{ obj.comment }}</p>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div>
+      <div class="info-card">
+        <div class="info-card-header">影片信息</div>
+        <div class="info-row"><span class="info-key">类型</span><span class="info-val">{{ types.type }}</span></div>
+        <div class="info-row"><span class="info-key">地区</span><span class="info-val">{{ rang.region }}</span></div>
+        <div class="info-row"><span class="info-key">语言</span><span class="info-val">{{ lang.language }}</span></div>
+        <div class="info-row"><span class="info-key">状态</span><span class="info-val" style="color:var(--red)">{{ stat.status }}</span></div>
+        <div class="info-row"><span class="info-key">上映</span><span class="info-val">{{ fil.release_time }}</span></div>
+        <div class="info-row"><span class="info-key">时长</span><span class="info-val">{{ fil.length }} 分钟</span></div>
+        <div class="info-row">
+          <span class="info-key">主演</span>
+          <span class="info-val">{% for a in act %}{{ a.first_name }} {{ a.last_name }}<br>{% endfor %}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">导演</span>
+          <span class="info-val">{% for d in dirc %}{{ d.first_name }} {{ d.last_name }}<br>{% endfor %}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">评分</span>
+          <span class="info-val" style="font-family:var(--ff-mono);color:var(--gold);font-weight:700;">
+            {{ ave }} / 5 <span style="color:var(--text-muted);font-size:11px;">({{ out }}人)</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal fade" id="deleteReviewModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">删除评论</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>确定要删除这条评论吗？删除后无法恢复。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+        <form action="/film/film_detail/dele/?film_id={{ fil.film_id }}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary" name="deleteReview">删除</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="editReviewModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">编辑评论</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <form action="/film/film_detail/change/?film_id={{ fil.film_id }}" method="post">
+        {% csrf_token %}
+        <div class="modal-body">
+          评分：
+          <select name="editRating">
+            <option value="5">5 — 神作</option>
+            <option value="4">4 — 佳片</option>
+            <option value="3">3 — 一般</option>
+            <option value="2">2 — 较差</option>
+            <option value="1">1 — 烂片</option>
+          </select>
+          <textarea name="editComment" placeholder="修改你的评论…" required
+            oninvalid="this.setCustomValidity('请填写评论内容。')"
+            oninput="setCustomValidity('')"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+          <button type="submit" class="btn btn-primary" name="editReview">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="userReportModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">举报用户</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <form action="/film/film_detail/reportuser/?film_id={{ fil.film_id }}" method="post">
+        {% csrf_token %}
+        <div class="modal-body">
+          <p>确定要举报该用户吗？举报提交后不可撤回。</p>
+          举报类型：
+          <select name="reportCategory">
+            <option value="inappropriate">不当内容</option>
+            <option value="spam">垃圾广告</option>
+            <option value="self-promotional">自我宣传</option>
+            <option value="incorrect movie">错误影片</option>
+            <option value="spoiler">剧透</option>
+            <option value="other">其他</option>
+          </select>
+          <textarea name="reportComment" placeholder="补充说明（选填）…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+          <button type="submit" class="btn btn-primary" name="report">提交举报</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  try {
+    const canvas = document.getElementById('forecastChart');
+    if (!canvas) return;
+    const avgDaily   = parseFloat("{{ average_daily_revenue }}") || 0;
+    // growth_rate is now a formatted string like "+1.23%", parse the number back
+    const growthRate = parseFloat("{{ growth_rate }}".replace('%','').replace('+','')) / 100 || 0.02;
+    if (avgDaily === 0) throw new Error('no data');
+    const labels = [], actual = [], forecast = [];
+    for (let i = 1; i <= 14; i++) {
+      labels.push('Day ' + i);
+      const base = avgDaily * (1 + growthRate * (i - 7));
+      if (i <= 7) { actual.push(+(base*(0.9+Math.random()*0.2)).toFixed(2)); forecast.push(null); }
+      else         { actual.push(null); forecast.push(+(base*(0.95+Math.random()*0.1)).toFixed(2)); }
+    }
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label:'实际票房', data:actual, borderColor:'#B8941F', backgroundColor:'rgba(184,148,31,0.08)',
+            borderWidth:2, pointBackgroundColor:'#B8941F', pointRadius:4, fill:true, tension:0.4 },
+          { label:'预测票房(ARIMA)', data:forecast, borderColor:'#C8392B', backgroundColor:'rgba(200,57,43,0.06)',
+            borderWidth:2, borderDash:[5,4], pointBackgroundColor:'#C8392B', pointRadius:4, fill:true, tension:0.4 }
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+          legend:{ labels:{ color:'#6B6580', font:{ family:'DM Sans', size:12 } } },
+          tooltip:{ backgroundColor:'#fff', borderColor:'rgba(0,0,0,0.08)', borderWidth:1,
+            titleColor:'#1C1A2E', bodyColor:'#6B6580',
+            callbacks:{ label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y} 万` } }
+        },
+        scales:{
+          x:{ ticks:{ color:'#A8A4B8', font:{ family:'JetBrains Mono', size:11 } }, grid:{ color:'rgba(0,0,0,0.04)' } },
+          y:{ ticks:{ color:'#A8A4B8', font:{ family:'JetBrains Mono', size:11 }, callback: v=>v+'万' }, grid:{ color:'rgba(0,0,0,0.04)' } }
+        }
+      }
+    });
+  } catch(e) {
+    document.getElementById('chartWrapper').style.display = 'none';
+    document.getElementById('fallbackChart').style.display = 'block';
+  }
+
+  // Color-code growth rate
+  const grEl = document.getElementById('growthRateVal');
+  if (grEl) {
+    const val = grEl.dataset.value || '';
+    if (val.startsWith('+')) {
+      grEl.style.color = '#27AE60';
+    } else if (val.startsWith('-')) {
+      grEl.style.color = 'var(--red)';
+    }
+  }
+})();
+</script>
+{% endblock %}

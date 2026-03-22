@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block title %}UFP Cinema — 首页{% endblock %}
+
+{% block css %}
+<style>
+
+/*--- HERO ---*/
+.hero {
+  position: relative;
+  height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-bottom: 64px;
+  background: linear-gradient(135deg, #FDF9F0 0%, #F7F0DE 50%, #F0EBD8 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 50%, rgba(184,148,31,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 10% 30%, rgba(184,148,31,0.05) 0%, transparent 55%);
+}
+
+/* Decorative film perforations */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 35%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 34px,
+    rgba(184,148,31,0.06) 34px, rgba(184,148,31,0.06) 36px
+  );
+  mask-image: linear-gradient(to left, black 0%, transparent 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 64px;
+}
+
+.hero-content .container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-text { max-width: 560px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.hero-stat { text-align: right; }
+
+.hero-stat .num {
+  font-family: var(--ff-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.hero-stat .label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/*--- HOME BODY ---*/
+.home-body { padding-bottom: 80px; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
+  align-items: start;
+}
+
+/*--- HOT FILMS GRID ---*/
+.hot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.hot-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardReveal 0.5s ease forwards;
+}
+
+.hot-card:nth-child(1) { animation-delay: 0.05s; }
+.hot-card:nth-child(2) { animation-delay: 0.10s; }
+.hot-card:nth-child(3) { animation-delay: 0.15s; }
+.hot-card:nth-child(4) { animation-delay: 0.20s; }
+.hot-card:nth-child(5) { animation-delay: 0.25s; }
+.hot-card:nth-child(6) { animation-delay: 0.30s; }
+.hot-card:nth-child(7) { animation-delay: 0.35s; }
+.hot-card:nth-child(8) { animation-delay: 0.40s; }
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hot-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover), var(--shadow-gold);
+}
+
+.hot-card .poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.hot-card .poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-lg);
+}
+
+.hot-card:hover .poster img { transform: scale(1.05); }
+
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28,26,46,0.88) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: var(--transition-md);
+}
+
+.hot-card:hover .poster-overlay { opacity: 1; }
+
+.overlay-btn {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.overlay-btn:hover { background: #9E7C10; }
+
+.hot-card .card-body {
+  padding: 10px 12px 14px;
+  background: var(--bg-card);
+}
+
+.hot-card .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.hot-card .card-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+}
+
+/*--- TOP 10 SIDEBAR ---*/
+.top10-section {
+  position: sticky;
+  top: 84px;
+}
+
+.top10-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.top10-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.top10-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.top10-list { padding: 8px 0; }
+
+.top10-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  transition: var(--transition);
+  text-decoration: none;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.top10-item:last-child { border-bottom: none; }
+
+.top10-item:hover { background: var(--bg-surface); }
+
+.top10-rank {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  min-width: 28px;
+  text-align: center;
+}
+
+.top10-rank.rank-1 { color: #C9941F; }
+.top10-rank.rank-2 { color: #8A8A95; }
+.top10-rank.rank-3 { color: #A0632A; }
+.top10-rank.rank-other { color: var(--text-muted); font-size: 13px; }
+
+.top10-info { flex: 1; min-width: 0; }
+
+.top10-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.top10-box {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 2px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Now Showing</div>
+        <h1 class="hero-title">
+          发现你的<br>下一部<em>挚爱</em>影片
+        </h1>
+        <p class="hero-desc">
+          浏览院线热映、AI 个性化推荐、ARIMA 票房预测——
+          一站式电影发现与购票体验。
+        </p>
+        <div class="hero-actions">
+          <a href="/film/" class="btn-gold">探索全部影片</a>
+          <a href="/recommendations/" class="btn-outline">今日推荐</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">10+</div>
+          <div class="label">合作影院</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">200+</div>
+          <div class="label">收录影片</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">AI</div>
+          <div class="label">智能推荐</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BODY -->
+<div class="home-body">
+  <div class="container">
+    <div class="home-grid">
+
+      <!-- Hot Films -->
+      <div>
+        <div class="section-label">
+          <h2>热映中</h2>
+          <div class="label-line"></div>
+          <a href="/film/">查看全部 &rsaquo;</a>
+        </div>
+        <div class="hot-grid">
+          {% for hot_film in hot_films_list %}
+          <a href="/film/film_detail/?id={{ hot_film.0 }}" class="hot-card">
+            <div class="poster">
+              <img src="/static/flim/{{ hot_film.1 }}" alt="{{ hot_film.2 }}" loading="lazy">
+              <div class="poster-overlay">
+                <span class="overlay-btn">查看详情</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">{{ hot_film.2|slice:":18" }}</div>
+              <div class="card-meta">院线热映</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Top 10 -->
+      <div class="top10-section">
+        <div class="top10-card">
+          <div class="top10-header">
+            <div class="top10-title">🏆 Top 10 票房榜</div>
+          </div>
+          <div class="top10-list">
+            {% with c=0 %}
+            {% for top10Row in top10Films %}
+              {% plus c as c %}
+              <a href="/film/film_detail/?id={{ top10Row.0 }}" class="top10-item">
+                <span class="top10-rank {% if c == 1 %}rank-1{% elif c == 2 %}rank-2{% elif c == 3 %}rank-3{% else %}rank-other{% endif %}">
+                  {{ c }}
+                </span>
+                <div class="top10-info">
+                  <div class="top10-name">{{ top10Row.3|slice:":22" }}</div>
+                  <div class="top10-box">{{ top10Row.1 }}</div>
+                </div>
+              </a>
+            {% endfor %}
+            {% endwith %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

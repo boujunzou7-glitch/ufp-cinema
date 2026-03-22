@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>登录 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(160deg,#FDF9F0 0%,#F0EBD8 100%)}
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 8px 40px rgba(0,0,0,0.10);padding:44px 48px;width:100%;max-width:420px}
+.auth-logo{font-family:var(--ff-display);font-size:22px;font-weight:900;text-align:center;margin-bottom:8px}
+.auth-logo span{color:var(--gold)}
+.auth-subtitle{text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:14px;background:var(--bg-primary);outline:none;transition:var(--transition);color:var(--text-primary)}
+.form-input:focus{border-color:var(--border-gold);background:#fff;box-shadow:0 0 0 3px rgba(184,148,31,0.10)}
+.form-submit{width:100%;padding:12px;background:var(--gold);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:15px;font-weight:700;cursor:pointer;transition:var(--transition);margin-top:8px}
+.form-submit:hover{background:#9E7C10}
+.auth-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--text-muted)}
+.auth-footer a{color:var(--gold);font-weight:600}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-muted);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links" style="flex:1"></div>
+  <a href="register.html" class="btn-nav">注册</a>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">UFP <span>Cinema</span></div>
+    <div class="auth-subtitle">登录你的账号，享受专属推荐与便捷购票</div>
+
+    <div class="form-group">
+      <label>用户名</label>
+      <input class="form-input" type="text" placeholder="请输入用户名">
+    </div>
+    <div class="form-group">
+      <label>密码</label>
+      <input class="form-input" type="password" placeholder="请输入密码">
+    </div>
+
+    <button class="form-submit" onclick="window.location.href='index.html'">登 录</button>
+
+    <div class="auth-footer">
+      还没有账号？<a href="register.html">立即注册</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

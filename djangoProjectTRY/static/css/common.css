@@ -1,0 +1,45 @@
+/* 清除浮动 */
+.clearfix::after{
+    content: "";
+    display: block;
+    clear: both;
+}
+
+
+
+/* 页码 */
+.select{
+    height: 100px;
+    line-height: 100px;
+    text-align: center;
+}
+.select a{
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin:0 15px;
+}
+.select a:hover{
+    color: #fff;
+    border: 1px solid #f40;
+    background-color: #f40;
+}
+
+/* 尾巴 */
+
+.tail{
+    padding-top: 10px;
+    height: 250px;
+    background: #262426;
+    text-align: center;
+}
+.tail p{
+    font-size: 14px;
+    color: #ccc;
+    margin: 10px;
+}
+
+.tail p a{
+    color: #ef4238;
+    margin: 0  10px;
+
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流浪地球 2 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+.detail-hero { background: linear-gradient(160deg,#F0EBD8 0%,var(--bg-primary) 100%); border-bottom:1px solid var(--border); padding:48px 0 36px; margin-bottom:40px; }
+.detail-layout { display:grid; grid-template-columns:220px 1fr; gap:36px; align-items:start; }
+.poster-wrap { border-radius:var(--radius-md); overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.15); }
+.poster-wrap .poster-img { width:100%; aspect-ratio:2/3; background:linear-gradient(135deg,#2C3E50,#4A6FA5); display:flex; align-items:center; justify-content:center; font-size:64px; color:rgba(255,255,255,0.2); }
+.film-title { font-family:var(--ff-display); font-size:2rem; font-weight:900; margin-bottom:6px; }
+.film-subtitle { color:var(--text-secondary); font-size:14px; margin-bottom:16px; }
+.meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; margin-bottom:20px; }
+.meta-item label { display:block; font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:3px; }
+.meta-item span { font-size:14px; font-weight:500; }
+.score-display { display:flex; align-items:baseline; gap:6px; margin-bottom:20px; }
+.score-big { font-family:var(--ff-mono); font-size:3rem; font-weight:700; color:var(--gold); line-height:1; }
+.score-stars { color:var(--gold); font-size:20px; }
+.score-count { font-size:13px; color:var(--text-muted); }
+.detail-actions { display:flex; gap:12px; flex-wrap:wrap; }
+
+/* chart section */
+.chart-section { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; margin-bottom:32px; box-shadow:var(--shadow-sm); }
+.chart-section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.chart-section-title { font-family:var(--ff-display); font-size:16px; font-weight:700; display:flex; align-items:center; gap:10px; }
+.chart-section-title::before { content:''; width:3px; height:16px; background:var(--gold); border-radius:2px; }
+.growth-rate { font-family:var(--ff-mono); font-size:16px; font-weight:700; padding:4px 12px; border-radius:var(--radius-sm); }
+.growth-pos { color:var(--green); background:rgba(26,122,74,0.1); }
+.chart-wrap { height:220px; }
+
+/* reviews */
+.reviews-section { margin-bottom:60px; }
+.review-form { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; margin-bottom:24px; }
+.star-selector { display:flex; gap:6px; margin:12px 0; }
+.star-selector span { font-size:28px; cursor:pointer; transition:transform 0.1s; color:#ddd; }
+.star-selector span.lit { color:var(--gold); }
+.star-selector span:hover { transform:scale(1.15); }
+.review-input { width:100%; border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; font-family:var(--ff-body); font-size:14px; resize:vertical; min-height:80px; outline:none; transition:var(--transition); }
+.review-input:focus { border-color:var(--border-gold); box-shadow:0 0 0 3px rgba(184,148,31,0.1); }
+.review-actions { display:flex; justify-content:flex-end; margin-top:12px; }
+
+.review-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; margin-bottom:14px; display:flex; gap:14px; box-shadow:var(--shadow-sm); }
+.reviewer-avatar { width:40px; height:40px; border-radius:50%; background:var(--gold); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.reviewer-name { font-weight:600; font-size:14px; margin-bottom:4px; }
+.reviewer-meta { font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:8px; }
+.review-content { font-size:14px; color:var(--text-secondary); line-height:1.6; margin-top:8px; }
+.review-btn { padding:4px 10px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px; cursor:pointer; background:transparent; color:var(--text-muted); transition:var(--transition); }
+.review-btn:hover { border-color:var(--gold); color:var(--gold); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links">
+    <a href="index.html">首页</a>
+    <a href="film.html" class="active">电影</a>
+    <a href="recommendations.html">推荐</a>
+  </div>
+  <div class="nav-search">
+    <select><option>全部</option></select>
+    <input type="text" placeholder="搜索电影…">
+    <button>🔍</button>
+  </div>
+  <div class="nav-user">
+    <div class="user-pill"><div class="user-avatar">张</div>张三</div>
+  </div>
+</nav>
+
+<!-- DETAIL HERO -->
+<div class="detail-hero">
+  <div class="container">
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">
+      <a href="index.html" style="color:var(--text-muted)">首页</a> › <a href="film.html" style="color:var(--text-muted)">电影</a> › 流浪地球 2
+    </div>
+    <div class="detail-layout">
+      <div class="poster-wrap">
+        <div class="poster-img">🎬</div>
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <span class="tag">科幻</span>
+          <span class="tag">动作</span>
+          <span class="badge badge-gold">大陆</span>
+        </div>
+        <h1 class="film-title">流浪地球 2</h1>
+        <p class="film-subtitle">The Wandering Earth II · 2023</p>
+        <div class="score-display">
+          <span class="score-big">9.2</span>
+          <div>
+            <div class="score-stars">★★★★★</div>
+            <div class="score-count">2,847 人评价</div>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item"><label>导演</label><span>郭帆</span></div>
+          <div class="meta-item"><label>主演</label><span>吴京 · 刘德华 · 李雪健</span></div>
+          <div class="meta-item"><label>上映时间</label><span>2023-01-22</span></div>
+          <div class="meta-item"><label>片长</label><span>173 分钟</span></div>
+        </div>
+        <div class="detail-actions">
+          <a href="cinema.html" class="btn-gold" style="font-size:15px;padding:11px 28px">立即购票</a>
+          <button class="btn-outline">加入收藏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Box Office Chart -->
+  <div class="chart-section">
+    <div class="chart-section-header">
+      <div class="chart-section-title">票房预测（ARIMA · 14天）</div>
+      <div>
+        <span style="font-size:12px;color:var(--text-muted);margin-right:8px">日均增长率</span>
+        <span class="growth-rate growth-pos">+2.34%</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="boxChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Review Form -->
+  <div class="section-title">用户评价</div>
+  <div class="review-form">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">写下你的评价</div>
+    <div class="star-selector" id="starSel">
+      <span data-v="1">★</span><span data-v="2">★</span>
+      <span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+    </div>
+    <textarea class="review-input" placeholder="分享你的观影感受…"></textarea>
+    <div class="review-actions"><button class="btn-gold">提交评价</button></div>
+  </div>
+
+  <!-- Review List -->
+  <div class="reviews-section">
+    <div class="review-card">
+      <div class="reviewer-avatar">李</div>
+      <div style="flex:1">
+        <div class="reviewer-name">李四</div>
+        <div class="reviewer-meta"><span class="stars" style="font-size:12px">★★★★★</span><span>5.0</span><span>2023-02-05</span></div>
+        <p class="review-content">视觉效果震撼，故事更加宏大，吴京和刘德华的对手戏张力十足。比第一部提升了不少，强烈推荐在IMAX观看！</p>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="review-btn">编辑</button>
+          <button class="review-btn">删除</button>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="reviewer-avatar" style="background:#8E44AD">王</div>
+      <div style="flex:1">
+        <div class="reviewer-name">王五</div>
+        <div class="reviewer-meta"><span class="stars" style="font-size:12px">★★★★☆</span><span>4.0</span><span>2023-01-30</span></div>
+        <p class="review-content">剧情比第一部复杂很多，前半段稍微有些散，但后半段节奏非常好。刘德华的角色非常出彩，哭了好几次。</p>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="review-btn">举报</button>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="reviewer-avatar" style="background:#16A085">赵</div>
+      <div style="flex:1">
+        <div class="reviewer-name">赵六</div>
+        <div class="reviewer-meta"><span class="stars" style="font-size:12px">★★★★★</span><span>5.0</span><span>2023-01-25</span></div>
+        <p class="review-content">中国科幻电影的新高度！特效不输好莱坞，更重要的是有独特的中国情感内核，"带着地球去流浪"这个概念太触动了。</p>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="review-btn">举报</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">UFP Cinema &copy; 2026</div></footer>
+
+<script>
+// Star selector
+const stars = document.querySelectorAll('#starSel span');
+let rating = 0;
+stars.forEach((s,i) => {
+  s.addEventListener('mouseover', () => stars.forEach((x,j) => x.classList.toggle('lit', j<=i)));
+  s.addEventListener('mouseout',  () => stars.forEach((x,j) => x.classList.toggle('lit', j<rating)));
+  s.addEventListener('click',     () => { rating=i+1; stars.forEach((x,j) => x.classList.toggle('lit', j<rating)); });
+});
+
+// Box office chart
+const hist  = [3.2,4.1,5.8,7.2,8.9,9.6,8.4,7.1,6.3,5.8,5.1,4.6,4.2,3.9];
+const pred  = [null,null,null,null,null,null,null,null,null,null,null,null,null,3.9,4.1,4.4,4.8,5.0,5.3,5.6,5.8,6.1,6.3,6.5,6.8,7.0,7.2,7.5];
+const labels= [...Array(14)].map((_,i)=>`第${i+1}天`).concat([...Array(14)].map((_,i)=>`预测+${i+1}`));
+const chartData = hist.concat([null,null,null,null,null,null,null,null,null,null,null,null,null,null]);
+
+new Chart(document.getElementById('boxChart'), {
+  type:'line',
+  data:{
+    labels:[...Array(28)].map((_,i)=>i<14?`第${i+1}天`:`预${i-13}`),
+    datasets:[
+      {label:'历史票房（亿）',data:hist.concat(Array(14).fill(null)),borderColor:'#2980B9',backgroundColor:'rgba(41,128,185,0.08)',tension:0.4,pointRadius:3,borderWidth:2},
+      {label:'预测票房（亿）',data:Array(13).fill(null).concat([hist[13]]).concat([4.1,4.4,4.8,5.0,5.3,5.6,5.8,6.1,6.3,6.5,6.8,7.0,7.2,7.5]),borderColor:'#B8941F',backgroundColor:'rgba(184,148,31,0.08)',tension:0.4,pointRadius:3,borderWidth:2,borderDash:[6,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{color:'#6B6580',font:{family:'DM Sans',size:12},boxWidth:14}}},scales:{x:{ticks:{color:'#A8A4B8',font:{size:11}}},y:{ticks:{color:'#A8A4B8',font:{size:11}},title:{display:true,text:'票房（亿元）',color:'#A8A4B8',font:{size:11}}}}}
+});
+</script>
+</body>
+</html>

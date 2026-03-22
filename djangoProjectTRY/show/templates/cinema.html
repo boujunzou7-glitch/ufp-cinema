@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block title %}选择影院 — UFP Cinema{% endblock %}
+
+{% block css %}
+<style>
+.page-hero {
+  background: linear-gradient(180deg, #F0EBD8 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0 32px;
+  margin-bottom: 40px;
+}
+.page-hero h1 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.page-hero p { color: var(--text-secondary); font-size: var(--fs-sm); }
+
+.cinema-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.cinema-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-md);
+}
+
+.cinema-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.cinema-name {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.cinema-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.cinema-address ion-icon {
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <h1>选择影院</h1>
+    <p>选择附近影院，查看场次并购票</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cinema-list">
+    {% for a in cinemaInfo %}
+    <div class="cinema-card">
+      <div>
+        <div class="cinema-name">{{ a.name }}</div>
+        <div class="cinema-address">
+          <ion-icon name="location-outline"></ion-icon>
+          {{ a.address }}
+        </div>
+      </div>
+      <a href="/cinema_detail/?cinema_id={{ a.cinema_id }}&film_id={{ film_id }}" class="btn-gold">
+        <ion-icon name="ticket-outline"></ion-icon>
+        查看场次
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

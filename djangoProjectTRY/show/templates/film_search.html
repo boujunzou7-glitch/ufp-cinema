@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load const %}
+{% block css %}
+    <!-- <link rel="stylesheet" href="css/reset.css"> -->
+    <link rel="stylesheet" href="{% static 'css/film.css' %}">
+{% endblock %}
+{% block title %}Films{% endblock %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+
+<style>
+    ul {
+    list-style-type: none;
+    }
+    .webmain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between; /* Adjust spacing */
+    }
+
+    .movies-item {
+        width: calc(20% - 20px); /* Adjust width for 6 items per row */
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+        background-color: #fff;
+        transition: transform 0.2s;
+        box-sizing: border-box; /* Ensure padding and border are included in width */
+    }
+
+    .movies-item:hover {
+        transform: scale(1.05);
+    }
+
+    .movies-item .img {
+        width: 100%;
+        height: 200px; /* Adjust height as needed */
+        overflow: hidden;
+    }
+
+    .movies-item .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .movies-item .name {
+        padding: 10px;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .movies-item .score {
+        padding: 10px;
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+    }
+
+    /* Pagination */
+    .pager {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .pager a {
+        display: inline-block;
+        padding: 10px 15px;
+        margin: 0 5px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        text-decoration: none;
+        color: #333;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .pager a:hover {
+        background-color: white;
+        color: #fff;
+    }
+
+    .pager-selected {
+        background-color: #ef4236;
+        color: #fff;
+        border-color: #007BFF;
+    }
+
+    .pager-last,
+    .pager-next {
+        font-weight: bold;
+    }
+</style>
+
+
+<body>
+
+    <div class="main" style="margin-top: 100px;">
+        <!-- menu -->
+
+        <!--main-->
+        <div class="container">
+            <!-- classification -->
+            <div class="choose">
+                <div class="choose-item clearfix no-line">
+                    <div class="left">Type:</div>
+                    <div class="right clearfix">
+                        <ul>
+                            <li><a href="/film/" style="font-size: 14px">All</a></li>
+                                {% for i in film_type %}
+                                <li><a href="/film_search/?content=type,{{ i.type }}">{{ i.type }}</a></li>
+                                {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="choose-item clearfix">
+                    <div class="left">Area:</div>
+                    <div class="right clearfix">
+                        <ul>
+                            <li><a href="/film/" style="font-size: 14px">All</a></li>
+                                {% for i in film_region %}
+                                <li><a href="/film_search/?content=region,{{ i.region }}">{{ i.region }}</a></li>
+                                {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="choose-item clearfix">
+                    <div class="left">Year:</div>
+                    <div class="right clearfix">
+                        <ul>
+                            <li><a href="/film/" style="font-size: 14px">All</a></li>
+                            {% for i in fiml_year %}
+                            <li><a href="/film_search/?content=year,{{ i }}">{{i}}</a></li>
+                            {% endfor %}
+                            <li><a href="/film_search/?content=year,earlier">earlier</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="webmain">
+               {% for i in page_obj %}
+                <div class="movies-item">
+                    <div class="img">
+                        <a href="/film/film_detail/?id={{ i.0 }}">
+                            <img src="/static/flim/{{ i.2 }}" alt="">
+                        </a>
+                    </div>
+                    <div class="name">
+                        <a href="/film/film_detail/?id={{ i.0 }}">
+                        {{ i.1 }}</a>
+                    </div>
+                    <div class="score">
+                        time: {{ i.3 }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <!-- 分页 -->
+            <div class="pager">
+             {% if page_obj.has_previous %}
+             <a href="?page={{ page_obj.previous_page_number }}" class="btn-primary" style="color: white">Last page</a>
+             {% endif %}
+             {% for num in page_obj.paginator.page_range %}
+             {% if num == page_obj.number %}
+             <a href="?page={{ num }}" class="pager-selected">{{ num }}</a>
+             {% else %}
+             <a href="?page={{ num }}">{{ num }}</a>
+             {% endif %}
+             {% endfor %}
+             {% if page_obj.has_next %}
+             <a href="?page={{ page_obj.next_page_number }}" class="btn-primary" style="color: white">Next page</a>
+             {% endif %}
+             </div>
+            </div>
+                </div>
+            </body>
+            {% endblock %}

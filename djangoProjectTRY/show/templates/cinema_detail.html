@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+<!DOCTYPE html>
+{% load static %}
+{% load const %}
+<html>
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}"/>
+    <style>
+        .hall-title {
+            padding-top: 10px;
+            text-align: center;
+            color: #333;
+        }
+
+        .divider {
+            width: 90%;
+            margin: 0 auto;
+            border-top: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        .site {
+            width: 80%;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .site .left {
+            margin-bottom: 10px;
+        }
+
+        .site p {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .site span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .site input[type="text"] {
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: calc(33% - 12px);
+        }
+
+        .purchase-link {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #ff2351;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #ff2351;
+            font-weight: bold;
+        }
+
+        .purchase-link:hover {
+            background-color: #ff2351;
+            color: white;
+        }
+    </style>
+{% endblock %}
+{% block title %}Purchasing{% endblock %}
+{% block content %}
+
+<body style="margin-top: 100px">
+<div class="bg-img" style="height: 380px;">
+    <div class="top">
+        <div class="left">
+            <a href="#"><img src="{% static 'images/cinema.jpeg' %}" alt=""/></a>
+            <div>
+              <span style="color: white;">Cinema Name:</span><br>
+              <span style="color: white;">{{cinema.name}}</span><br><br>
+              <span style="color: white;">Address:</span><br>
+              <span style="color: white;">{{cinema.address}}</span><br><br>
+              <span style="color: white;">Phone:</span><br>
+              <span style="color: white;">{{cinema.phone}}</span><br>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- hall  -->
+    <div class="title common clearfix hall-title">
+        <h1>Hall</h1>
+    </div><br>
+    <hr class="divider">
+
+    {% with c=-1 %}
+    {% for i in hall %}
+    <div class="site common">
+        <div class="left">
+            <p>Hall {{ i.hall__hall_num }} ({{ i.type }})</p>
+        </div><br>
+        <span>Session:</span><br><br>
+        {% plus c as c %}
+        {% for key,value in session.items %}
+            {% if c == key %}
+            {% for x in value %}
+                <input type="text" name="film" value="Film title: {{ x.film__title }}" disabled="disabled">
+                <input type="text" name="date" value="{{ x.date }}" disabled="disabled">
+                <input type="text" name="time" value="{{ x.time }}" disabled="disabled">
+                <span style="text-align: right;margin-right: 15px">
+                    <a href="/ticket_action/?session_id={{ x.session_id }}" class="purchase-link">${{ x.price }} purchase</a>
+                </span>
+                <br><br>
+            {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+<br>
+<br>
+
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Cinema</title>
+    <link rel="stylesheet" href="/static/css/index.css"/>
+    <script src="/static/js/table.js"></script>
+    <link rel="stylesheet" href="/static/css/Normal flow.css">
+    <link rel="stylesheet" href="/static/css/cinema.css">
+    <link rel="stylesheet" href="/static/css/common.css">
+
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        .login {
+            background-color: white;
+            border: 2px solid #ff2351;
+            border-radius: 8px;
+            color: black;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .login:hover {
+            background-color: #ff2351;
+            color: white;
+        }
+        li {
+            display: inline;
+        }
+        table {
+            width: 80%;
+            text-align: left;
+            background-color: white;
+            border-collapse: collapse;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #d5d2d2;
+        }
+        thead h1 {
+            margin: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 2rem;
+            transition: all 0.2s ease-in-out;
+            margin: 1px;
+            text-decoration: none;
+        }
+        .del {
+            background-color: rgba(250, 81, 35, 0.63);
+            color: #ffffff;
+        }
+        .del:hover {
+            background-color: #ff5b1f;
+            color: white;
+        }
+        .select {
+            background-color: rgb(255, 255, 255);
+            color: #000000;
+        }
+        .select:hover {
+            background-color: #ff2351;
+            color: white;
+        }
+        .show {
+            background-color: #73e7b5;
+            color: #ffffff;
+        }
+        .show:hover {
+            background-color: #41c586;
+            color: white;
+        }
+        .nav {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .nav .typeArea {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav .loc {
+            display: flex;
+            align-items: center;
+        }
+        .nav .location {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .nav .triangle {
+            width: 0;
+            height: 0;
+            margin-left: 5px;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid #333;
+        }
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .nav ul li {
+            margin-left: 20px;
+        }
+        .nav ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .nav ul li a:hover,
+        .nav ul li.selected a {
+            background-color: #ef4236;
+            color: white;
+        }
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 80%;
+        }
+        .content h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="typeArea">
+            <div class="loc">
+                <div class="location">Admin</div>
+                <div class="triangle"></div>
+            </div>
+            <ul>
+                <li><a href="/ad_film/">Films</a></li>
+                <li class="selected"><a href="/ad_cinemas/">Cinemas</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- 导航栏结束 -->
+
+    <div class="content-wrapper">
+        <div class="content">
+            <h1>Cinema List</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cinema Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for obj in cinema %}
+                        {% if obj.cinema_id < 50 %}
+                            <tr>
+                                <td>{{ obj.name }}</td>
+                                <td>
+                                    <a href="/ad_cinemas/show_cinemas?cinema_id={{ obj.cinema_id }}" class="btn show">Show Detail</a>
+                                    <a href="/ad_cinemas/del_cinemas?cinema_id={{ obj.cinema_id }}" class="btn del">Delete</a>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

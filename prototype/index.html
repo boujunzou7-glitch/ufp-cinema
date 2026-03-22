@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页 — UFP Cinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero {
+  background: linear-gradient(160deg, #FDF9F0 0%, #F0EBD8 50%, #E8DFC8 100%);
+  padding: 72px 0 60px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '🎬🎞️🎭🎬🎞️🎭🎬🎞️🎭🎬🎞️';
+  position: absolute; top: 16px; right: -20px;
+  font-size: 28px; opacity: 0.07;
+  letter-spacing: 12px; white-space: nowrap;
+  transform: rotate(-8deg);
+}
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.hero-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--gold); }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero-sub { color: var(--text-secondary); max-width: 480px; font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+.hero-actions { display: flex; gap: 12px; }
+
+.main-layout { display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding: 40px 0 64px; align-items: start; }
+
+.hot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+
+/* top10 sidebar */
+.sidebar-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); position: sticky; top: 76px; }
+.sidebar-header { padding: 16px 20px; background: var(--bg-surface); border-bottom: 1px solid var(--border); font-family: var(--ff-display); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+.sidebar-header::before { content: ''; width: 3px; height: 16px; background: var(--gold); border-radius: 2px; }
+.rank-list { padding: 8px 0; }
+.rank-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; transition: var(--transition); cursor: pointer; border-bottom: 1px solid var(--border); }
+.rank-item:last-child { border-bottom: none; }
+.rank-item:hover { background: var(--bg-surface); }
+.rank-num { font-family: var(--ff-mono); font-size: 13px; font-weight: 700; min-width: 24px; }
+.rank-num.gold   { color: #B8941F; }
+.rank-num.silver { color: #8A8A9A; }
+.rank-num.bronze { color: #9C6B2E; }
+.rank-num.normal { color: var(--text-muted); }
+.rank-info { flex: 1; min-width: 0; }
+.rank-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-score { font-size: 11px; color: var(--gold); font-family: var(--ff-mono); }
+.rank-thumb { width: 36px; height: 50px; border-radius: 4px; object-fit: cover; background: var(--bg-surface); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">UFP <span>Cinema</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">首页</a>
+    <a href="film.html">电影</a>
+    <a href="recommendations.html">推荐</a>
+  </div>
+  <div class="nav-search">
+    <select><option>全部</option><option>动作</option><option>爱情</option><option>科幻</option></select>
+    <input type="text" placeholder="搜索电影、导演、演员…">
+    <button>🔍</button>
+  </div>
+  <div class="nav-user">
+    <div class="user-pill"><div class="user-avatar">张</div>张三</div>
+    <a href="login.html" class="btn-nav" style="border-color:var(--border);color:var(--text-secondary)">退出</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Now Playing</div>
+    <h1>发现你的<br>下一部<em>佳片</em></h1>
+    <p class="hero-sub">智能推荐 · 实时票房 · 便捷购票<br>从发现到入场，一站搞定。</p>
+    <div class="hero-actions">
+      <a href="film.html" class="btn-gold">浏览全部电影</a>
+      <a href="recommendations.html" class="btn-outline">AI 专属推荐</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="main-layout">
+    <!-- Left: Hot Films -->
+    <div>
+      <div class="section-title">热映电影</div>
+      <div class="hot-grid">
+        <!-- Card 1 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#2C3E50,#4A6FA5);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🎬</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">流浪地球 2</div>
+            <div class="card-score"><span class="stars">★★★★★</span><span class="score-num">9.2</span></div>
+          </div>
+        </a>
+        <!-- Card 2 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#6B2D8B,#C0392B);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🎭</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">满江红</div>
+            <div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.6</span></div>
+          </div>
+        </a>
+        <!-- Card 3 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#1A7A4A,#2980B9);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🌊</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">深海</div>
+            <div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.3</span></div>
+          </div>
+        </a>
+        <!-- Card 4 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#E67E22,#B8941F);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">⚔️</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">无名</div>
+            <div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">7.9</span></div>
+          </div>
+        </a>
+        <!-- Card 5 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#16A085,#1C1A2E);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🚀</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">阿凡达：水之道</div>
+            <div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.0</span></div>
+          </div>
+        </a>
+        <!-- Card 6 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#8E44AD,#2980B9);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🕷️</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">蜘蛛侠：纵横宇宙</div>
+            <div class="card-score"><span class="stars">★★★★★</span><span class="score-num">9.0</span></div>
+          </div>
+        </a>
+        <!-- Card 7 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#C0392B,#E74C3C);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">💥</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">变形金刚：超能勇士崛起</div>
+            <div class="card-score"><span class="stars">★★★☆☆</span><span class="score-num">7.2</span></div>
+          </div>
+        </a>
+        <!-- Card 8 -->
+        <a href="film_detail.html" class="film-card">
+          <div class="poster">
+            <div style="width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#2C3E50,#27AE60);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px">🐉</div>
+            <div class="poster-overlay"><span class="overlay-btn">查看详情</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">封神第一部</div>
+            <div class="card-score"><span class="stars">★★★★☆</span><span class="score-num">8.4</span></div>
+          </div>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <a href="film.html" class="btn-outline">查看全部电影</a>
+      </div>
+    </div>
+
+    <!-- Right: Top10 -->
+    <div class="sidebar-card">
+      <div class="sidebar-header">Top 10 口碑榜</div>
+      <div class="rank-list">
+        <a href="film_detail.html" class="rank-item"><span class="rank-num gold">01</span><div class="rank-info"><div class="rank-title">流浪地球 2</div><div class="rank-score">★ 9.2</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num gold">02</span><div class="rank-info"><div class="rank-title">蜘蛛侠：纵横宇宙</div><div class="rank-score">★ 9.0</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num silver">03</span><div class="rank-info"><div class="rank-title">满江红</div><div class="rank-score">★ 8.6</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num silver">04</span><div class="rank-info"><div class="rank-title">封神第一部</div><div class="rank-score">★ 8.4</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num bronze">05</span><div class="rank-info"><div class="rank-title">深海</div><div class="rank-score">★ 8.3</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num normal">06</span><div class="rank-info"><div class="rank-title">阿凡达：水之道</div><div class="rank-score">★ 8.0</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num normal">07</span><div class="rank-info"><div class="rank-title">无名</div><div class="rank-score">★ 7.9</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num normal">08</span><div class="rank-info"><div class="rank-title">熊出没·伴我熊芯</div><div class="rank-score">★ 7.6</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num normal">09</span><div class="rank-info"><div class="rank-title">交换人生</div><div class="rank-score">★ 7.4</div></div></a>
+        <a href="film_detail.html" class="rank-item"><span class="rank-num normal">10</span><div class="rank-info"><div class="rank-title">变形金刚：超能勇士</div><div class="rank-score">★ 7.2</div></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">UFP Cinema &copy; 2026 — 智能电影票务平台</div>
+</footer>
+</body>
+</html>
